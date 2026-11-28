@@ -33,11 +33,11 @@ async function book(request,env){
  return json({error:'Check your class, date, participants, name and email.'},400);
  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  if(date<today)return json({error:'Choose a preferred date from today onward.'},400);
- if(!env.SUPABASE_URL||!env.SUPABASE_SECRET_KEY)return json({error:'Booking requests are temporarily unavailable. Please try again later.'},503);
+ if(!env.SUPABASE_URL||!env.SUPABASE_ANON_KEY)return json({error:'Booking requests are temporarily unavailable. Please try again later.'},503);
  try{
- const response=await fetch(env.SUPABASE_URL+'/rest/v1/rpc/request_cooking_class',{
- method:'POST',headers:{'Content-Type':'application/json',apikey:env.SUPABASE_SECRET_KEY},
- body:JSON.stringify({p_request_id:requestId,p_class_id:classId,p_date:date,p_guests:guests,p_name:name.trim(),p_email:email.trim(),p_notes:notes.trim()})});
+ const response=await fetch(env.SUPABASE_URL+'/functions/v1/request-class',{
+ method:'POST',headers:{'Content-Type':'application/json',apikey:env.SUPABASE_ANON_KEY,Authorization:'Bearer '+env.SUPABASE_ANON_KEY},
+ body:JSON.stringify({requestId,classId,date,guests,name:name.trim(),email:email.trim(),notes:notes.trim()})});
  if(!response.ok)throw new Error('Booking storage returned '+response.status);
  const rows=await response.json();const row=Array.isArray(rows)?rows[0]:rows;
  return json({reference:row.reference,date:row.preferred_date,guests:row.guests},201);

@@ -15,8 +15,8 @@ Apply database/schema.sql to the selected Supabase project after reviewing exist
 The table uses RLS. Only the server-side service role can read or write requests.
 The request function makes retries idempotent.
 
-Configure SUPABASE_URL and SUPABASE_SECRET_KEY as Cloudflare Worker bindings.
-Use a server secret key for SUPABASE_SECRET_KEY. Keep it out of source and browser code.
+Configure SUPABASE_URL and SUPABASE_ANON_KEY as Cloudflare Worker bindings.
+The Worker calls the Supabase Edge Function, which validates requests and writes through its server-side service role.
 
 ## Cloudflare
 
